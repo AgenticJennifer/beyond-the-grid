@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beyond the Grid — Architected Systems</title>
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Persistent topological field (always alive) -->
+  <canvas id="field-canvas"></canvas>
+
+  <!-- Scroll progress -->
+  <div class="scroll-progress" id="scroll-progress"></div>
+
+  <!-- ============================================================
+       ACT I — THE WOUND
+       ============================================================ -->
+  <section class="act" id="act-i" data-act="1">
+    <div class="act-inner">
+
+      <div class="act-label">Act I — The Wound</div>
+
+      <!-- Opening: GRID dissolves into manifold -->
+      <div class="grid-shatter" id="grid-shatter">
+        <span class="grid-word">GRID</span>
+      </div>
+
+      <!-- Unified topological field: collision = fracture in one space -->
+      <div class="canvas-wrap field-wrap">
+        <canvas id="act1-canvas" width="1000" height="600"></canvas>
+      </div>
+
+      <p class="math-inline fade-in">E(x₁) = E(x₂), but x₁ ≠ x₂ &nbsp;·&nbsp; fused joint → rigid → catastrophic</p>
+
+      <h3 class="fade-in">Same topology. Same problem. Two substrates.</h3>
+
+      <div class="math-block fade-in">
+        Non-injectivity: the encoder E folds the manifold onto itself.
+        In materials, the lattice fuses degrees of freedom into a rigid grid.
+        The solution in both domains is injectivity through interlocking.
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ACT II — THE BRIDGE
+       ============================================================ -->
+  <section class="act" id="act-ii" data-act="2">
+    <div class="act-inner">
+
+      <div class="act-label">Act II — The Bridge</div>
+
+      <h2 class="fade-in">Nash paid a quadratic tax. We found the loophole.</h2>
+
+      <!-- Nash O(k²) bar -->
+      <div class="canvas-wrap">
+        <canvas id="nash-canvas" width="1000" height="300"></canvas>
+      </div>
+
+      <div class="math-block fade-in">
+        Nash Embedding (1956): to embed a k-dimensional manifold isometrically,
+        one may need O(k²) dimensions. The same quadratic penalty governs rigidity
+        in mechanical chains.
+      </div>
+
+      <!-- κ slider -->
+      <div class="slider-control fade-in">
+        <label for="kappa-slider">Bi-Lipschitz constant κ</label>
+        <input type="range" id="kappa-slider" min="1" max="20" step="0.5" value="5">
+        <div class="slider-value" id="kappa-value">5.0</div>
+        <div class="slider-state" id="kappa-state">Quasi-locking — clicks into place, unlockable with shake</div>
+      </div>
+
+      <!-- Chain visualization -->
+      <div class="canvas-wrap">
+        <canvas id="chain-canvas" width="1000" height="200"></canvas>
+      </div>
+
+      <!-- Cross-domain mapping table -->
+      <h3 class="fade-in">The same mathematics. The same constants. The same solution.</h3>
+
+      <table class="mapping-table" id="mapping-table">
+        <thead>
+          <tr>
+            <th>Concept</th>
+            <th>AI Domain (UDT^J)</th>
+            <th>Materials (PAMs)</th>
+            <th>Common Math</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="concept">Non-injectivity</td><td class="ai">Latent collisions</td><td class="materials">Fused-lattice fracture</td><td class="math">Folded topology</td></tr>
+          <tr><td class="concept">Injectivity</td><td class="ai">(δ, ε)-separation</td><td class="materials">Interlocked particles</td><td class="math">Distinct pre-images</td></tr>
+          <tr><td class="concept">Nash penalty</td><td class="ai">O(k²) latent dims</td><td class="materials">O(k²) locking constraints</td><td class="math">Quadratic embedding cost</td></tr>
+          <tr><td class="concept">Bi-Lipschitz</td><td class="ai">κ-bounded Jacobian</td><td class="materials">κ-bounded compliance</td><td class="math">Linear relaxation</td></tr>
+          <tr><td class="concept">Noise→Signal</td><td class="ai">Diffusion Maps</td><td class="materials">ρ-metric</td><td class="math">Covariance geometry</td></tr>
+          <tr><td class="concept">Truth Recovery</td><td class="ai">Lewis Structure S</td><td class="materials">SMP shape memory</td><td class="math">MAP estimation</td></tr>
+          <tr><td class="concept">Substrate</td><td class="ai">9D Hypercube</td><td class="materials">Crystalline network</td><td class="math">Graph topology</td></tr>
+          <tr><td class="concept">Hierarchy</td><td class="ai">Neuromodular locks</td><td class="materials">Chain locking levels</td><td class="math">Engagement states</td></tr>
+        </tbody>
+      </table>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ACT III — THE ARCHITECTURE
+       ============================================================ -->
+  <section class="act" id="act-iii" data-act="3">
+    <div class="act-inner">
+
+      <div class="act-label">Act III — The Architecture</div>
+
+      <h2 class="fade-in">The ρ-BLAE listens to noise and learns shape.</h2>
+
+      <!-- Layer 0: Dust -->
+      <div class="canvas-wrap">
+        <canvas id="dust-canvas" width="1000" height="400"></canvas>
+      </div>
+      <p class="math-inline fade-in">X = M ∪ D_dust</p>
+
+      <!-- Layer 2: Diffusion -->
+      <div class="side-by-side">
+        <div class="panel">
+          <div class="panel-label">Euclidean Distance</div>
+          <div class="canvas-wrap">
+            <canvas id="euclidean-canvas" width="500" height="300"></canvas>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-label">Diffusion Distance</div>
+          <div class="canvas-wrap">
+            <canvas id="diffusion-canvas" width="500" height="300"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Layer 3: BLAE loss -->
+      <div class="math-block fade-in" id="blae-loss">
+        L_BLAE = L_recon + λ_reg·L_reg + λ_bi-Lip·L_bi-Lip
+      </div>
+
+      <!-- Layer 1: 9D Hypercube -->
+      <div class="canvas-wrap">
+        <canvas id="hypercube-canvas" width="1000" height="500"></canvas>
+      </div>
+      <p class="math-inline fade-in">512 vertices, 2304 edges — ℝ⁹ → ℝ³ preserves topology</p>
+
+      <!-- ρ-BLAE reveal -->
+      <div class="math-block fade-in" id="rho-blae">
+        L_ρ-BLAE = L_recon + λ_reg·L_reg^ρ + λ_bi-Lip·L_bi-Lip + λ_PAM·L_PAM
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="pam-canvas" width="1000" height="400"></canvas>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ACT IV — THE INVITATION
+       ============================================================ -->
+  <section class="act" id="act-iv" data-act="4">
+    <div class="act-inner">
+
+      <div class="act-label">Act IV — The Invitation</div>
+
+      <h2 class="fade-in">The only model preserving structure across all conditions.</h2>
+
+      <!-- Empirical table -->
+      <table class="empirical-table fade-in">
+        <thead>
+          <tr>
+            <th>Condition</th>
+            <th>BLAE</th>
+            <th>SPAE</th>
+            <th>TAE</th>
+            <th>DiffNet</th>
+            <th>GRAE</th>
+            <th>AE</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Sparse n=300</td><td class="pass">✓</td><td class="fail">✗</td><td class="fail">✗</td><td class="fail">✗</td><td class="fail">✗</td><td class="fail">✗</td></tr>
+          <tr><td>Sparse n=1000</td><td class="pass">✓</td><td class="pass">✓</td><td class="fail">✗</td><td class="fail">✗</td><td class="fail">✗</td><td class="fail">✗</td></tr>
+          <tr><td>Sparse n=3000</td><td class="pass">✓</td><td class="pass">✓</td><td class="pass">✓</td><td class="fail">✗</td><td class="fail">✗</td><td class="fail">✗</td></tr>
+          <tr><td>Non-uniform MNIST</td><td class="pass">✓</td><td class="fail">✗</td><td class="fail">✗</td><td class="fail">✗</td><td class="fail">✗</td><td class="fail">✗</td></tr>
+          <tr><td>ssREAD (Alzheimer's)</td><td class="pass">0.96</td><td class="fail"><0.90</td><td class="fail"><0.90</td><td class="fail"><0.90</td><td class="fail"><0.90</td><td class="fail"><0.85</td></tr>
+        </tbody>
+      </table>
+
+      <!-- Roadmap -->
+      <div class="timeline fade-in">
+        <div class="timeline-item near">
+          <div class="timeline-marker">NEAR</div>
+          <div class="timeline-content">ρ-BLAE reference implementation (PyTorch + PennyLane) — 2026</div>
+        </div>
+        <div class="timeline-item middle">
+          <div class="timeline-marker">MIDDLE</div>
+          <div class="timeline-content">3D PAM fabrication with ρ-metric sensors — 2027</div>
+        </div>
+        <div class="timeline-item far">
+          <div class="timeline-marker">FAR</div>
+          <div class="timeline-content">Self-healing architected buildings, medical millirobots — 2029-2030</div>
+        </div>
+      </div>
+
+      <p class="closing-question fade-in">Where does the machine end and the material begin?</p>
+
+      <p class="closing-ask fade-in">
+        We're building the first cross-domain substrate. If you think in topology,
+        share this with someone who should be in the room.
+      </p>
+
+    </div>
+  </section>
+
+  <script src="js/app.js"></script>
+  <script src="js/field.js"></script>
+  <script src="js/act1.js"></script>
+  <script src="js/grid-shatter.js"></script>
+
+  <!-- Footer with time clock -->
+  <footer class="site-footer">
+    <div class="footer-content">
+      <span class="footer-note">Beyond the Grid — Architected Systems</span>
+      <span class="time-clock" id="time-clock">--:--:--</span>
+    </div>
+  </footer>
+
+  <script>
+    // Time clock functionality
+    function updateTimeClock() {
+      const now = new Date();
+      const hours = String(now.getHours()).padStart(2, '0');
+      const minutes = String(now.getMinutes()).padStart(2, '0');
+      const seconds = String(now.getSeconds()).padStart(2, '0');
+      document.getElementById('time-clock').textContent = `${hours}:${minutes}:${seconds}`;
+    }
+    updateTimeClock();
+    setInterval(updateTimeClock, 1000);
+  </script>
+</body>
+</html>

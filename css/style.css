@@ -1,0 +1,456 @@
+/* ============================================================
+   BEYOND THE GRID — Tufte-Spare Base Styles
+   ============================================================ */
+
+/* --- Reset & Foundation --- */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* Palette */
+  --bg: #fafafa;
+  --text: #1a1a1a;
+  --text-muted: #555;
+  --text-light: #999;
+  --red: #c0392b;
+  --blue: #2980b9;
+  --green: #27ae60;
+  --gray: #bdc3c7;
+  --gray-light: #ecf0f1;
+  --gray-dark: #7f8c8d;
+
+  /* Typography */
+  --serif: 'Source Serif 4', 'Georgia', 'Times New Roman', serif;
+  --mono: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+  --sans: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+
+  /* Spacing */
+  --section-pad: 8vh 6vw;
+  --content-max: 800px;
+  --wide-max: 1100px;
+}
+
+html {
+  font-size: 18px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--serif);
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* --- Typography --- */
+h1, h2, h3, h4 {
+  font-family: var(--sans);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: 2.8rem;
+  margin-bottom: 1rem;
+}
+
+h2 {
+  font-size: 1.6rem;
+  margin-bottom: 0.8rem;
+  color: var(--text);
+}
+
+h3 {
+  font-size: 1.1rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+
+p {
+  margin-bottom: 1.2em;
+  max-width: var(--content-max);
+}
+
+p.lead {
+  font-size: 1.15rem;
+  color: var(--text-muted);
+  max-width: 600px;
+}
+
+/* --- Math --- */
+.katex-display {
+  margin: 1.5em 0;
+  overflow-x: auto;
+}
+
+.math-block {
+  background: var(--gray-light);
+  border-left: 3px solid var(--text);
+  padding: 1.2em 1.5em;
+  margin: 1.5em 0;
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  overflow-x: auto;
+  max-width: var(--content-max);
+}
+
+.math-inline {
+  font-family: var(--mono);
+  background: var(--gray-light);
+  padding: 0.1em 0.3em;
+  border-radius: 2px;
+  font-size: 0.9em;
+}
+
+/* --- Sections --- */
+.act {
+  min-height: 100vh;
+  padding: var(--section-pad);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+}
+
+.act-inner {
+  max-width: var(--wide-max);
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* Act dividers */
+.act + .act {
+  border-top: 1px solid var(--gray-light);
+}
+
+/* Act labels */
+.act-label {
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--text-light);
+  margin-bottom: 2rem;
+}
+
+/* --- Persistent noise substrate (background field) --- */
+#field-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+/* --- GRID shatter opening --- */
+.grid-shatter {
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+.canvas-wrap {
+  width: 100%;
+  max-width: var(--wide-max);
+  margin: 2rem auto;
+  position: relative;
+}
+
+.canvas-wrap canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid var(--gray-light);
+  background: #fff;
+}
+
+/* --- Side-by-side layouts --- */
+.side-by-side {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin: 2rem 0;
+  max-width: var(--wide-max);
+}
+
+.side-by-side .panel {
+  position: relative;
+}
+
+.side-by-side .panel-label {
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+
+/* --- Cross-domain mapping table --- */
+.mapping-table {
+  width: 100%;
+  max-width: var(--wide-max);
+  border-collapse: collapse;
+  margin: 2rem 0;
+  font-size: 0.85rem;
+}
+
+.mapping-table th {
+  font-family: var(--sans);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  padding: 0.8rem 1rem;
+  text-align: left;
+  border-bottom: 2px solid var(--text);
+}
+
+.mapping-table td {
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid var(--gray-light);
+  vertical-align: top;
+  line-height: 1.5;
+}
+
+.mapping-table tr {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.mapping-table tr.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.mapping-table td.concept {
+  font-weight: 600;
+  color: var(--text);
+  min-width: 140px;
+}
+
+.mapping-table td.ai {
+  color: var(--blue);
+}
+
+.mapping-table td.materials {
+  color: var(--red);
+}
+
+.mapping-table td.math {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--green);
+}
+
+/* --- κ Slider --- */
+.slider-control {
+  margin: 2rem 0;
+  max-width: 500px;
+}
+
+.slider-control label {
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.slider-control input[type="range"] {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 2px;
+  background: var(--text);
+  outline: none;
+  cursor: pointer;
+}
+
+.slider-control input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  background: var(--text);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.slider-control .slider-value {
+  font-family: var(--mono);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-top: 0.5rem;
+}
+
+.slider-control .slider-state {
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+}
+
+/* --- Empirical table --- */
+.empirical-table {
+  width: 100%;
+  max-width: var(--content-max);
+  border-collapse: collapse;
+  margin: 2rem 0;
+  font-size: 0.8rem;
+}
+
+.empirical-table th {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  padding: 0.6rem 0.8rem;
+  text-align: center;
+  border-bottom: 2px solid var(--text);
+}
+
+.empirical-table th:first-child {
+  text-align: left;
+}
+
+.empirical-table td {
+  padding: 0.6rem 0.8rem;
+  text-align: center;
+  border-bottom: 1px solid var(--gray-light);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+}
+
+.empirical-table td:first-child {
+  text-align: left;
+  font-family: var(--sans);
+  font-weight: 500;
+}
+
+.empirical-table .pass {
+  color: var(--green);
+  font-weight: 700;
+}
+
+.empirical-table .fail {
+  color: var(--red);
+}
+
+/* --- Timeline --- */
+.timeline {
+  max-width: var(--content-max);
+  margin: 2rem 0;
+}
+
+.timeline-item {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+  align-items: baseline;
+}
+
+.timeline-marker {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-light);
+  min-width: 60px;
+  flex-shrink: 0;
+}
+
+.timeline-content {
+  font-size: 0.9rem;
+}
+
+.timeline-item.near .timeline-marker { color: var(--green); }
+.timeline-item.middle .timeline-marker { color: var(--blue); }
+.timeline-item.far .timeline-marker { color: var(--red); }
+
+/* --- Closing --- */
+.closing-question {
+  font-size: 1.8rem;
+  font-weight: 300;
+  line-height: 1.4;
+  max-width: 700px;
+  margin: 3rem 0;
+  color: var(--text);
+}
+
+.closing-ask {
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  max-width: 500px;
+  line-height: 1.6;
+}
+
+/* --- Scroll progress --- */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: var(--text);
+  z-index: 100;
+  transition: width 0.1s linear;
+}
+
+/* --- Fade-in on scroll --- */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+  html { font-size: 16px; }
+
+  .act { padding: 6vh 5vw; }
+
+  .side-by-side {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  h1 { font-size: 2rem; }
+
+  .mapping-table { font-size: 0.75rem; }
+  .mapping-table td { padding: 0.5rem; }
+}
+
+/* --- Print --- */
+@media print {
+  .scroll-progress { display: none; }
+  .act { min-height: auto; page-break-inside: avoid; }
+  .fade-in { opacity: 1 !important; transform: none !important; }
+  .mapping-table tr { opacity: 1 !important; transform: none !important; }
+}
