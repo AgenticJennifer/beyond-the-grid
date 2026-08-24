@@ -79,8 +79,6 @@
     const pad = 50;
     const midX = w / 2;
     const manifoldRegionH = h * 0.52;
-    const latticeTop = manifoldRegionH + 10;
-
     // Manifold pipeline horizontal divisions
     const vX = pad;                         // V-manifold left
     const encoderX = w * 0.3;

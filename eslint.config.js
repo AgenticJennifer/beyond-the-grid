@@ -2,7 +2,12 @@ import js from '@eslint/js';
 
 export default [
   {
-    ignores: ['node_modules/**'],
+    ignores: [
+      'node_modules/**',
+      // Superseded reference modules; neither file is loaded by index.html.
+      'js/lattice.js',
+      'js/manifold.js',
+    ],
   },
   js.configs.recommended,
   {
@@ -17,9 +22,6 @@ export default [
         setTimeout: 'readonly',
         window: 'readonly',
       },
-    },
-    rules: {
-      'no-unused-vars': 'off',
     },
   },
 ];

@@ -52,12 +52,9 @@
     const fx = col - c;
     const fy = row - r;
 
-    // Time drift: slowly evolve each angle
-    const drift = time * FIELD_DRIFT_SPEED;
-
     function getAngle(cx, cy) {
       return grid[Math.min(cy, GRID_ROWS - 1)][Math.min(cx, GRID_COLS - 1)] +
-             Math.sin(time * 0.0002 + cx * 0.5 + cy * 0.7) * 0.3;
+             Math.sin(time * FIELD_DRIFT_SPEED + cx * 0.5 + cy * 0.7) * 0.3;
     }
 
     const nw = getAngle(c, r);

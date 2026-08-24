@@ -131,22 +131,6 @@
     }, 3800);
   }
 
-  // --- Reset state (for re-entering the act) ---
-  function reset(gridShatter, wordEl) {
-    state.phase = 'idle';
-    state.animating = false;
-    state.t = 0;
-    gridShatter.style.display = '';
-    gridShatter.classList.remove('fading');
-    wordEl.classList.remove('fracturing', 'scattering');
-    wordEl.style.color = '';
-    // Restore original text if wrapped
-    if (wordEl.querySelector('.char')) {
-      const text = Array.from(wordEl.querySelectorAll('.char')).map(s => s.textContent).join('');
-      wordEl.textContent = text;
-    }
-  }
-
   // --- Event listener ---
   window.addEventListener('act-enter', function (e) {
     if (e.detail.act === '1') {
